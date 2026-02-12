@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Resource Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#eef1f5;
+  text-align:center;
+}
+
+header{
+  background:#2c3e50;
+  color:white;
+  padding:20px;
+  font-size:28px;
+}
+
+nav{
+  background:#34495e;
+  padding:10px;
+}
+
+nav button{
+  margin:5px;
+  padding:10px 16px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+section{
+  display:none;
+  padding:20px;
+}
+
+.active{display:block;}
+
+iframe{
+  width:90%;
+  height:500px;
+  border:none;
+  border-radius:10px;
+  box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+#panic{
+  position:fixed;
+  top:10px;
+  right:10px;
+  background:red;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<header>📚 Student Resource Portal</header>
+
+<button id="panic" onclick="panic()">PANIC</button>
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('math')">Calculator</button>
+<button onclick="unlock()">Student Tools</button>
+</nav>
+
+<section id="home" class="active">
+<h2>Welcome Students</h2>
+<p>Homework resources and tools</p>
+</section>
+
+<section id="math">
+<h2>Scientific Calculator</h2>
+<iframe src="https://www.desmos.com/scientific"></iframe>
+</section>
+
+<section id="games">
+<h2>Focus Break Activities</h2>
+
+<iframe src="https://www.retrogames.cc/embed/40791-super-mario-bros.html"></iframe>
+<br><br>
+<iframe src="https://itch.io/embed-upload/8308923"></iframe>
+
+</section>
+
+<script>
+function show(id){
+ document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+
+function unlock(){
+ let pass = prompt("Enter student access code:");
+ if(pass === "2026"){
+   show("games");
+ } else {
+   alert("Incorrect code");
+ }
+}
+
+function panic(){
+ show("math");
+}
+</script>
+
+</body>
+</html>
